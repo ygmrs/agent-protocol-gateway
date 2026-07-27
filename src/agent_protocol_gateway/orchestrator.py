@@ -148,10 +148,9 @@ class OrderOrchestrator:
     ) -> str:
         if not available:
             return (
-                "The requested quantity is unavailable. "
-                f"Current stock for {product_name}: {stock}."
+                f"The requested quantity is unavailable. Current stock for {product_name}: {stock}."
             )
         return (
-            f"{quantity} × {product_name} can be ordered for ${order_total:.2f}. "
+            f"{quantity} units of {product_name} can be ordered for ${order_total:.2f}. "
             f"Estimated delivery: {delivery_days} business days."
         )

@@ -48,7 +48,7 @@ class MCPClient:
         self._ids = count(1)
         self._client: httpx.AsyncClient | None = None
 
-    async def __aenter__(self) -> "MCPClient":
+    async def __aenter__(self) -> MCPClient:
         self._client = httpx.AsyncClient(timeout=self.timeout_seconds)
         await self.initialize()
         self.available_tools = {tool["name"] for tool in await self.list_tools()}
@@ -120,7 +120,7 @@ class MCPClient:
         *,
         method: str,
         params: dict[str, Any],
-        request_id: int | str | None | object = ...,
+        request_id: int | str | object | None = ...,
         include_session: bool = True,
     ) -> httpx.Response:
         if not self._client:

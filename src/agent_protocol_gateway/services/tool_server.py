@@ -15,7 +15,7 @@ from agent_protocol_gateway.catalog import (
     estimate_shipping,
     get_price,
 )
-from agent_protocol_gateway.protocols.mcp import JsonRpcRequest, MCP_PROTOCOL_VERSION
+from agent_protocol_gateway.protocols.mcp import MCP_PROTOCOL_VERSION, JsonRpcRequest
 
 app = FastAPI(
     title="Commerce Tools MCP Server",
