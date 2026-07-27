@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-protocol-gateway"
+version = "1.0.0"
+description = "A clear reference gateway for A2A agent delegation and MCP tool access."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Yagmur Sahin" }]
+keywords = [
+  "a2a",
+  "mcp",
+  "ai-agents",
+  "agentic-ai",
+  "multi-agent-systems",
+  "fastapi",
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "httpx>=0.27,<1.0",
+  "pydantic>=2.8,<3.0",
+  "uvicorn>=0.30,<1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2.0",
+  "ruff>=0.9,<1.0",
+]
+
+[project.scripts]
+apg = "agent_protocol_gateway.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_protocol_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
